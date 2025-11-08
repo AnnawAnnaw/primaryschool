@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Create by Chit Naw</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, white);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            color: #333;
+            touch-action: manipulation;
+            transform-origin: 0 0;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .zoom-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+            color: #1a2a6c;
+            display: none;
+        }
+
+        .zoom-help {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: #ffcc00;
+        }
+
+        .school-info {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .main-content {
+            display: none;
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+            font-size: 28px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .nav-btn {
+            padding: 12px 25px;
+            background-color: #1a2a6c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: #0d1b4d;
+        }
+
+        .nav-btn.active {
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        th {
+            background-color: #1a2a6c;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .student-id {
+            color: red;
+            font-weight: bold;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .photo-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            background-color: white;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 10px;
+            background-color: #1a2a6c;
+            color: white;
+            text-align: center;
+        }
+
+        .table-title {
+            text-align: center;
+            margin: 20px 0 10px;
+            color: #1a2a6c;
+            font-size: 22px;
+        }
+
+        .page {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Zoom Indicator -->
+    <div class="zoom-indicator" id="zoom-indicator">100%</div>
+    
+    <!-- Zoom Help -->
+    <div class="zoom-help" id="zoom-help">Use pinch gesture to zoom in/out</div>
+
+    <!-- Password Page -->
+    <div id="password-page" class="container">
+        
+        <div class="school-info">
+            <h1>ရှမ်းပြည်တောင်ပိုင်း</h1>
+            <h1>ပင်းတယခရိုင်</h1>
+            <h1>ရွာငံမြို့နယ်</h1>
+  <h1>အခြေခံပညာမူလတန်းကျောင်း</h1>
+<h1>ကညို့ကျေးရွာ</h1>
+        </div>
+        <input type="password" id="password-input" class="password-input" placeholder="Enter 6-digit password" maxlength="6">
+        <button id="submit-btn" class="submit-btn">Submit</button>
+        <div id="error-message" class="error-message">Incorrect password. Please try again.</div>
+    </div>
+
+    <!-- Main Content (after password) -->
+    <div id="main-content" class="main-content">
+        <h1 class="page-title">Shan State Primary School</h1>
+        
+        <!-- Navigation Buttons -->
+        <div class="button-container">
+            <button id="page1-btn" class="nav-btn active">Student List</button>
+            <button id="page2-btn" class="nav-btn">School Data</button>
+            <button id="page3-btn" class="nav-btn">Photo Gallery</button>
+        </div>
+
+        <!-- Page 1 - Student Information -->
+        <div id="page1" class="page active">
+            <h1 class="table-title">"ခ"စာရင်း</h1>
+            
+            
+  <table>
+ <thead> 
+ <tr> <th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	အဖအမည်	</th>
+ <th>	မွေးသက္ကရာဇ်	</th> 
+<th>	မှတ်ချက်	</th> 
+ </tr> 
+ </thead>
+ 
+<tbody>
+  
+  <tr>
+    <td class="student-id">	၀၀၀၁	</td>  <td>	မခင်ယုယုထွေး	</td>  <td>	ဦးနိုင်းလင်း	</td>  <td>	14-Feb-2011	</td>  <td>	-	</td>
+    </tr>
+    
+<tr><td class="student-id">	၀၀၀၂	</td>  <td>	မခင်ခင်လေး	</td>  <td>	ဦးမင်းဇော်	</td>  <td>	19-Jul-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၃	</td>  <td>	မသန်းသန်းဆွေ	</td>  <td>	ဦးမင်းထွန်း	</td>  <td>	8-Feb-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၄	</td>  <td>	မအေးသန့်ဇင်	 </td>  <td>	သန်းဇော်	</td>  <td>	1-Mar-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၅	</td>  <td>	မောင်ဝိုင်းချစ်	</td>  <td>	ဦးခင်မောင်ထွန်း	</td>  <td>	4-Aug-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၆	</td>  <td>	မဆန်းဆန်းအေး	</td>  <td>	ဦးဇော်မိုက်	</td>  <td>	5-Jul-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၇	</td>  <td>	မဇူးဇူးသော်	</td>  <td>	ဦးကိုကိုမောင်	</td>  <td>	18-Jan-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၈	</td>  <td>	မဆုမြတ်မွန်	</td>  <td>	ဦးဟိန်းလင်းစိုး	</td>  <td>	2-Oct-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၀၉	</td>  <td>	မတင်ဇာဝင်း	</td>  <td>	ဦးအောင်စော	</td>  <td>	21-Nov-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၀	</td>  <td>	မပြည့်ပြည့်	</td>  <td>	ဦးဖိုးနီ	</td>  <td>	21-Jul-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၁	</td>  <td>	မပြည့်ဇင်အောင်	</td>  <td>	ဦးဆန်းလင်း	</td>  <td>	3-Jun-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၂	</td>  <td>	မခင်မျိုးဆန်း	</td>  <td>	ဦးအောင်ခိုင်မျိုး	</td>  <td>	17-Nov-2008	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၃	</td>  <td>	မမြင့်မြင့်ဦး	</td>  <td>	ဦးဌေး	</td>  <td>	19-Jun-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၄	</td>  <td>	မမြင့်မြင့်ဝေ	</td>  <td>	ဌေး	</td>  <td>	18-Jun-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၅	</td>  <td>	မနွေးနွေးအောင်	</td>  <td>	ဦးဆန်း	</td>  <td>	21-Jul-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၆	</td>  <td>	မမိုးမိုးသဲ	</td>  <td>	ဦးအောင်မြင့်	</td>  <td>	28-Oct-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၇	</td>  <td>	မောင်ဇော်မျိုးညီ	</td>  <td>	ဦးဆန်းဝင်း	</td>  <td>	21-Sep-2021	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၈	</td>  <td>	မောင်ကျော်ထက်	</td>  <td>	ဦးကျော်ရွှေဦး	</td>  <td>	31-Mar-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၁၉	</td>  <td>	မောင်ပြည့်ဖြိုးနောင်	</td>  <td>	ဦးငြိမ်းငွေ	</td>  <td>	4-Mar-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၀	</td>  <td>	မာင်ဟိန်းဝေယံ	</td>  <td>	ဦးအောင်ခိုင်မျိုး	</td>  <td>	2-Mar-2008	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၁	</td>  <td>	မောင်အေးမင်းသူ	</td>  <td>	ဦးခင်မောင်မြင့်	</td>  <td>	2-Mar-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၂	</td>  <td>	မောင်သိန်းထိုက်ဇော်	</td>  <td>	ဦးအောင်စော	</td>  <td>	24-Dec-2007	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၃	</td>  <td>	မောင်သန်းထိုက်ဝင်း	</td>  <td>	ဦးချမ်းသာ	</td>  <td>	3-Jul-2008	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၄	</td>  <td>	မောင်စည်သူထွေး	</td>  <td>	ဦးဝင်းမြိုင်	</td>  <td>	1-Jun-2010	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၅	</td>  <td>	မောင်ဟိန်းထက်အောင်	</td>  <td>	ဦးဇော်နိုင်	</td>  <td>	4-Sep-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၆	</td>  <td>	မောင်သန်းဇော်	</td>  <td>	ဦးကံထူး	</td>  <td>	10-Apr-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၇	</td>  <td>	မောင်ဘိုလေး	</td>  <td>	ဦးဝင်းအောင်	</td>  <td>	20-Nov-2009	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၈	</td>  <td>	မောင်ဖြိုးထက်ကို	</td>  <td>	ဦးစိန်နိုင်	</td>  <td>	6-Mar-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၂၉	</td>  <td>	မခင်စန္ဒာ	</td>  <td>	ဦးကံရွှေ	</td>  <td>	25-Oct-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၀	</td>  <td>	မခင်မျိုးဌေး	</td>  <td>	ဦးမောင်မှီ	</td>  <td>	24-Oct-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၁	</td>  <td>	မချစ်စနိုးဦး	</td>  <td>	ဦးကျော်စိုးနိုင်	</td>  <td>	10-Nov-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၂	</td>  <td>	မောင်လှိုင်မျိုးထွန်း	</td>  <td>	ဦးချစ်စမ်းမောင်	</td>  <td>	21-Mar-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၃	</td>  <td>	မောင်မိုးသက်နိုင်	</td>  <td>	ဦးလင်း	</td>  <td>	26-May-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၄	</td>  <td>	မောင်သိန်းထိုက်အောင်	</td>  <td>	ဦးဇော်မင်းထိုက်	</td>  <td>	12-Jul-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၅	</td>  <td>	မောင်လင်းနိုင်ထွန်း	</td>  <td>	ဦးအောင်မြင့်	</td>  <td>	13-Jun-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၆	</td>  <td>	မောင်အောင်သူမြတ်	</td>  <td>	ဦးဖိုးနီ	</td>  <td>	1-Apr-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၇	</td>  <td>	မောင်ခန့်စည်သူ	</td>  <td>	ဦးဇော်မျိုးထက်	</td>  <td>	14-Nov-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၈	</td>  <td>	မောင်အောင်သူဆန်း	</td>  <td>	ဦးဝင်းဌေး	</td>  <td>	12-Oct-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၃၉	</td>  <td>	မောင်ဝင်းဇော်ငြိမ်း	</td>  <td>	ဦးငြိမ်းငွေ	</td>  <td>	30-Jul-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၀	</td>  <td>	မောင်ဆန်းမြင့်ဝေ	</td>  <td>	ဦးဝင်းမြိုင်	</td>  <td>	13-Jul-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၁	</td>  <td>	မောင်အောင်ဇော်ငြိမ်း	</td>  <td>	ဦးဆန်းလင်းဦး	</td>  <td>	15-Jul-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၂	</td>  <td>	မောင်နန်းဝင်း	</td>  <td>	ဦးမောင်ဦး	</td>  <td>	12-Feb-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၃	</td>  <td>	မောင်ဆန်းဝေလင်း	</td>  <td>	ဦးထွန်းရွှေ	</td>  <td>	10-Apr-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၄	</td>  <td>	မောင်ချစ်ဇော်ဦး	</td>  <td>	ဦးချမ်းသာ	</td>  <td>	13-Jan-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၅	</td>  <td>	မောင်ဇေယံဦး	</td>  <td>	ဦးထွန်းထွန်းဦး	</td>  <td>	26-Jul-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၆	</td>  <td>	မောင်ရဲလေး	</td>  <td>	ဦးမောင်သန်း	</td>  <td>	11-May-2011	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၇	</td>  <td>	မောင်ကျော်စွာထက်	</td>  <td>	ဦးဇော်ဝင်း	</td>  <td>	10-Aug-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၈	</td>  <td>	မောင်သိန်းထိုက်ဦး	</td>  <td>	ဦးဖိုးချုံး	</td>  <td>	15-Jun-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၄၉	</td>  <td>	မအိရွှေဇင်	</td>  <td>	ဦးသန်းဇော်	</td>  <td>	22-Oct-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၀	</td>  <td>	မစုမွန်ထွေး	</td>  <td>	ဦးကျော်မြ	</td>  <td>	8-Jan-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၁	</td>  <td>	မပုန်းညက်ဖြူ	</td>  <td>	ဦးဝင်းကိုနိုင်	</td>  <td>	29-Jan-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၂	</td>  <td>	မချစ်ပိုးဥ	</td>  <td>	ဦးစိုးတင့်	</td>  <td>	15-Oct-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၃	</td>  <td>	မသော်ဒါလင်း	</td>  <td>	ဦးကျော်နိုင်	</td>  <td>	28-Sep-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၄	</td>  <td>	မရတီဝင်း	</td>  <td>	ဦးစိုးဦး	</td>  <td>	31-Mar-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၅	</td>  <td>	မစုပုံချစ်	</td>  <td>	ဦးအောင်ချမ်း	</td>  <td>	12-Oct-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၆	</td>  <td>	မအေးစန္ဒာ	</td>  <td>	ဦးဝင်းဗိုလ်	</td>  <td>	5-Sep-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၇	</td>  <td>	မောင်မင်းခန့်ဦး	</td>  <td>	ဦးဇော်ဆန်းဦး	</td>  <td>	3-Oct-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၈	</td>  <td>	မောင်အောင်မြင့်ဦး	</td>  <td>	ဦးအောင်ကြီး	</td>  <td>	2-Mar-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၅၉	</td>  <td>	မတွယ်တာမိုး	</td>  <td>	ဦးနိုင်ဝင်း	</td>  <td>	24-Jan-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၀	</td>  <td>	မမီမီဇော်	</td>  <td>	ဦးခင်မောင်ထွန်း	</td>  <td>	13-Mar-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၁	</td>  <td>	မသီသီဆန်း	</td>  <td>	ဦးဆန်းဝင်း	</td>  <td>	29-Apr-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၂	</td>  <td>	မသိမ့်သိမ့်စိုး	</td>  <td>	ဦးအောင်မြင့်	</td>  <td>	12-Jul-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၃	</td>  <td>	မဝင်းပပကျော်	</td>  <td>	ဦးဝင်းအောင်	</td>  <td>	22-Jul-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၄	</td>  <td>	မစန်းစန်းထွေး	</td>  <td>	ဦးဇော်မိုက်	</td>  <td>	13-Jan-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၅	</td>  <td>	မသဲစုစုမွန်	</td>  <td>	ဦးလှနိုင်စိုး	</td>  <td>	13-Dec-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၆	</td>  <td>	မောင်သိန်းသန်းဇော်	</td>  <td>	ဦးဇော်လတ်	</td>  <td>	24-Feb-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၇	</td>  <td>	မောင်ထက်ဝေထွန်း	</td>  <td>	ဦးရင်ထွန်း	</td>  <td>	28-Apr-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၈	</td>  <td>	မောင်မိုးထက်ဇော်	</td>  <td>	ဦးဇော်နိုင်	</td>  <td>	18-Feb-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၆၉	</td>  <td>	မောင်စိုင်းမင်းသူ	</td>  <td>	ဦးစိုင်းကျော်သူ	</td>  <td>	16-Aug-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၀	</td>  <td>	မဇွန်ပွင့်ဖြူ	</td>  <td>	ဦးမောင်ဆန်း	</td>  <td>	17-Sep-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၁	</td>  <td>	မောင်ဇေရဲထက်	</td>  <td>	ဦးအောင်ခိုင်မျိုး	</td>  <td>	9-Nov-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၂	</td>  <td>	မောင်စည်သူထွန်း	</td>  <td>	ဦးခင်မောင်ထွန်း	</td>  <td>	17-Oct-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၃	</td>  <td>	မောင်သန်းဝေထွန်း	</td>  <td>	ဦးသက်နောင်ဦး	</td>  <td>	11-Mar-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၄	</td>  <td>	မောင်သန့်ဇင်ဖြိုး	</td>  <td>	ဦးသိန်းဇော်လင်း	</td>  <td>	31-Mar-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၅	</td>  <td>	မောင်ဖြိုးမင်းပိုင်	</td>  <td>	ဦးအောင်မြင့်	</td>  <td>	1-Jun-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၆	</td>  <td>	မောင်စိုင်းနေလင်း	</td>  <td>	ဦးကိုကိုလင်း	</td>  <td>	19-Aug-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၇	</td>  <td>	မောင်အေးမင်းထက်	</td>  <td>	ဦးသန်းမင်းနိုင်	</td>  <td>	22-Feb-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၈	</td>  <td>	မောင်မြင့်မြတ်သူ	</td>  <td>	ဦးကျော်မြ	</td>  <td>	24-Dec-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၇၉	</td>  <td>	မောင်အောင်ဇော်ဖြိုး	</td>  <td>	ဦးသန်းဇော်	</td>  <td>	15-Nov-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၀	</td>  <td>	မောင်ပြည့်ဖြိုးအောင်	</td>  <td>	ဦးထွန်းအေး	</td>  <td>	17-Sep-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၁	</td>  <td>	မအေးမြင့်သူ	</td>  <td>	ဦးလင်းလင်း	</td>  <td>	21-Sep-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၂	</td>  <td>	မခိုင်ဇင်သော်	</td>  <td>	ဦးဇော်မိုက်	</td>  <td>	14-May-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၃	</td>  <td>	မအေးမြင့်သူ	</td>  <td>	ဦးဆန်းကျော်	</td>  <td>	29-May-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၄	</td>  <td>	မစုယမုံ	</td>  <td>	ဦးဟိန်းလင်းစိုး	</td>  <td>	18-Feb-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၅	</td>  <td>	မဥမ္မာထွေး	</td>  <td>	ဦးဇော်ဝင်း	</td>  <td>	21-Nov-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၆	</td>  <td>	မဇင်ဝင်းသူ	</td>  <td>	ဦးကိုကိုမောင်	</td>  <td>	30-Nov-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၇	</td>  <td>	မအေးစံသူ	</td>  <td>	ဦးဇော်မင်း	</td>  <td>	31-Jan-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၈	</td>  <td>	မခိုင်ဇင်ဆွေ	</td>  <td>	ဦးလင်း	</td>  <td>	14-Jan-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၈၉	</td>  <td>	မငြိမ်းဝင်းသူ	</td>  <td>	ဦးမျိုးအောင်	</td>  <td>	19-May-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၀	</td>  <td>	မအေးအေးအောင်	</td>  <td>	ဦးဆန်းလင်း	</td>  <td>	29-Nov-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၁	</td>  <td>	မဝင်းစန္ဒာ	</td>  <td>	ဦးကံရွှေ	</td>  <td>	24-Jun-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၂	</td>  <td>	မယုယမွန်	</td>  <td>	ဦးခင်မောင်ရင်	</td>  <td>	19-Nov-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၃	</td>  <td>	မောင်ကောင်းဆက်မင်း	</td>  <td>	ဦးမင်းဦး	</td>  <td>	12-Jun-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၄	</td>  <td>	မောင်တိုးတက်အောင်	</td>  <td>	ဦးမင်းထွန်း	</td>  <td>	14-Jul-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၅	</td>  <td>	မောင်လင်းထက်နိုင်	</td>  <td>	ဦးမျိုးမင်း	</td>  <td>	27-Apr-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၆	</td>  <td>	မောင်မင်းကိုအောင်	</td>  <td>	ဦးအောင်ဆန်း	</td>  <td>	8-Jan-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၇	</td>  <td>	မောင်ကောင်းခန့်ဇော်	</td>  <td>	ဦးဇော်မင်းလွင်	</td>  <td>	29-Apr-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၈	</td>  <td>	မောင်ဇေယျဟိန်းကိုကို	</td>  <td>	ဦးချစ်ကို	</td>  <td>	7-Nov-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၀၉၉	</td>  <td>	မတိုးရတီဝင်း	</td>  <td>	ဦးဆန်းမင်းနိုင်	</td>  <td>	5-Aug-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၀	</td>  <td>	မစုလတ်နန္ဒာ	</td>  <td>	ဦးဇော်လတ်	</td>  <td>	23-Jan-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၁	</td>  <td>	မသီသီခိုင်	</td>  <td>	ဦးဆန်းဝင်း	</td>  <td>	8-Apr-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၂	</td>  <td>	မောင်ရင်ဝေလင်း	</td>  <td>	ဦးထွန်းရွှေ	</td>  <td>	9-Mar-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၃	</td>  <td>	မောင်လွမ်းဝေလွင်	</td>  <td>	ဦးနန္ဒာအောင်	</td>  <td>	22-Jun-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၄	</td>  <td>	မောင်ဝင်းထွန်းအောင်	</td>  <td>	ဦးစောထွန်း	</td>  <td>	21-Sep-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၅	</td>  <td>	မောင်ထက်ဝေနိုင်	</td>  <td>	ဦးဝင်းမြိုင်	</td>  <td>	24-Dec-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၆	</td>  <td>	မောင်ကျော်ဝေလင်း	</td>  <td>	ဦးနိုင်မင်းစိုး	</td>  <td>	13-Jul-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၇	</td>  <td>	မောင်မြင့်ဝင်းထွန်း	</td>  <td>	ဦးမောင်ကြိုင်	</td>  <td>	17-Mar-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၈	</td>  <td>	မောင်ကျော်မြင့်ဝေ	</td>  <td>	ဦးဆန်းမင်း	</td>  <td>	6-Feb-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၀၉	</td>  <td>	မောင်ခန့်သူကို	</td>  <td>	ဦးအောင်ဆန်းမင်း	</td>  <td>	27-Jul-2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၀	</td>  <td>	မအိမ့်မြတ်သူ	</td>  <td>	ဦးဇော်မျိုးထက်	</td>  <td>	18-Feb-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၁	</td>  <td>	မောင်ထက်ဝေအောင်	</td>  <td>	ဦးအောင်သီဟ	</td>  <td>	6-Aug-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၂	</td>  <td>	မနန်းသော်တာဦး	</td>  <td>	ဦးမျိုးဇော်	</td>  <td>	21-Apr-2012	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၃	</td>  <td>	မဇင်ဝေနှင်း	</td>  <td>	ဦးငြိမ်းချမ်း	</td>  <td>	6-Dec-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၄	</td>  <td>	မထက်ရတီစိုး	</td>  <td>	ဦးစိုးမိုး	</td>  <td>	13-Mar-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၅	</td>  <td>	မခင်မြင့်ဝေ	</td>  <td>	ဦးကံထူး	</td>  <td>	24-Dec-2013	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၆	</td>  <td>	မဇင်ဝေလင်း	</td>  <td>	ဦးဆန်းလင်းဦး	</td>  <td>	1-Apr-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၇	</td>  <td>	မနှင်းဝေလှိုင်	</td>  <td>	ဦးကံချွန်	</td>  <td>	4-Sep-2016	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၈	</td>  <td>	မောင်အာကာဟိန်းကိုကို	</td>  <td>	ဦးချစ်ကို	</td>  <td>	23-Mar-2014	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၁၉	</td>  <td>	မောင်ထက်မြတ်အောင်	</td>  <td>	ဦးထွန်းကျော်	</td>  <td>	15-Oct-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၀	</td>  <td>	မောင်ဇင်မင်းသန့်	</td>  <td>	ဦးရဲအောင်	</td>  <td>	18-Nov-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၁	</td>  <td>	မောင်သော်ဇင်ဖုန်းခန့်	</td>  <td>	ဦးမိုးသီး	</td>  <td>	12-Jul-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၂	</td>  <td>	မောင်ဝင်းထွန်းဟန်	</td>  <td>	ဦးလင်းလင်း	</td>  <td>	23-May-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၃	</td>  <td>	မောင်ထွန်းလင်းဦး	</td>  <td>	ဦးလှိုင်မျိုးဝင်း	</td>  <td>	11-Aug-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၄	</td>  <td>	မောင်ရွှေထွန်းဇော်	</td>  <td>	ဦးကျော်စိုးလှိုင်	</td>  <td>	29-Aug-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၅	</td>  <td>	မောင်ပြေတီမင်းလှိုင်	</td>  <td>	ဦးတင်လှိုင်	</td>  <td>	8-Aug-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၆	</td>  <td>	မောင်ရှိုင်းထက်အောင်	</td>  <td>	ဦးရဲမင်း	</td>  <td>	4-Aug-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၇	</td>  <td>	မောင်ဟိန်းမင်းသူ	</td>  <td>	ဦးကျော်မြ	</td>  <td>	19-Jun-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၈	</td>  <td>	မရတနာမိုး	</td>  <td>	ဦးဇော်မင်းထိုက်	</td>  <td>	13-Jun-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၂၉	</td>  <td>	မဝင့်သိင်္ဂီထွန်း	</td>  <td>	ဦးဖိုးသန်း	</td>  <td>	17-Oct-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၀	</td>  <td>	မသွယ်သွယ်ငြိမ်း	</td>  <td>	ဦးဆန်းဝင်း	</td>  <td>	28-Sep-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၁	</td>  <td>	မလရိပ်ချို	</td>  <td>	ဦးလင်း	</td>  <td>	9-Aug-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၂	</td>  <td>	မခင်သဇင်ဖြိုး	</td>  <td>	ဦးမြင့်ထွန်း	</td>  <td>	30-Jul-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၃	</td>  <td>	မနဒီချမ်းမြေ့	</td>  <td>	ဦးကိုကိုမောင်	</td>  <td>	28-Sep-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၄	</td>  <td>	မောင်အောင်ရဲထွန်း	</td>  <td>	ဦးရဲမင်း	</td>  <td>	4-Aug-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၅	</td>  <td>	မောင်ဟိန်းသီဟစံ	</td>  <td>	ဦးဝင်းမင်းထွန်း	</td>  <td>	9-Mar-2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၆	</td>  <td>	မောင်မင်းစိုးဦး	</td>  <td>	ဦးကျော်စိုးလင်း	</td>  <td>	4-Jun-2020	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၇	</td>  <td>	မောင်ညီညီစစ်သွေး	</td>  <td>	ဦးဟိန်းမင်းဇော်	</td>  <td>	7-Apr-2020	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၈	</td>  <td>	မောင်နိုင်လင်းဇော်	</td>  <td>	ဦးနိုင်မင်းစိုး	</td>  <td>	2-Nov-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၃၉	</td>  <td>	မောင်ယဉ်ဝေဦး	</td>  <td>	ဦးစိုးဇော်	</td>  <td>	9-Oct-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၀	</td>  <td>	မောင်စိုင်းခန့်နောင်	</td>  <td>	ဦးပြည့်ဇင်ထွန်း	</td>  <td>	29-Oct-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၁	</td>  <td>	မောင်ထက်ဝေဦး	</td>  <td>	ဦးနိုင်လင်းအောင်	</td>  <td>	22-Sep-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၂	</td>  <td>	မောင်ကျော်ဇင်ဝင်း	</td>  <td>	ဦးမောင်လှ	</td>  <td>	17-Mar-2020	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၃	</td>  <td>	မောင်အောင်နွေဦး	</td>  <td>	ဦးမောင်ဆန်း	</td>  <td>	22-Mar-2020	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၄	</td>  <td>	မောင်အာကာထက်မြတ်	</td>  <td>	ဦးမျိုးအောင်	</td>  <td>	25-Jul-2020	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၅	</td>  <td>	မခင်ဖူးပြည့်	</td>  <td>	ဦးဖြိုးဖြိုးဝင်း	</td>  <td>	14-Oct-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၆	</td>  <td>	မရတီလင်းလက်	</td>  <td>	ဦးအောင်ကြီး	</td>  <td>	29-Jan-2020	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၇	</td>  <td>	မမြင့်မိုရ်ဦး </td>  <td>	ဦးဝေဖြိုးအောင်	</td>  <td>	7-Nov-2019	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၈	</td>  <td>	မပိုးရတီရဲရင့်	</td>  <td>	ဦးရဲရင့်အောင်	</td>  <td>	9-Jul-2018	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၄၉	</td>  <td>	မချူးရတီဇော်	</td>  <td>	ဦးဝင်းဇော်ဦး	</td>  <td>	5 June 2017	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၅၀	</td>  <td>	မောင်ဂျွန်ယောင်ဖြိုး	</td>  <td>	ဦးခိုင်ဝင်း	</td>  <td>	4 March 2015	</td>  <td>	-	</td></tr>
+<tr><td class="student-id">	၀၁၅၁	</td>  <td>	မချယ်ရီပိုပို	</td>  <td>		</td>  <td>		</td>  <td>	-	</td></tr>
+              
+                  
+                    
+                    
+                </tbody>
+            </table>
+        </div>
+
+
+
+
+
+        <!-- Page 2 - School Data -->
+        <div id="page2" class="page">
+            
+<h1 class="table-title">ကျောင်းသား
+၊ကျောင်းသူစာရင်း</h1>
+
+<table> <tr> <th>	အတန်း	</th><th>	ကျား	</th><th>	မ	</th><th>	ပေါင်း	</th> </tr>
+  <tr><td>	KG	</td><td>	၁၁	</td><td>	၃	</td><td class="student-id">	၁၄	    </td></tr>
+  <tr><td>	Grade-1	</td><td>	၇	</td><td>	၇	</td><td class="student-id">	၁၄	    </td></tr>
+  <tr><td>	Grade-2	</td><td>	၁၀	</td><td>	၆	</td><td class="student-id">	၁၆	    </td></tr>
+  <tr><td>	Grade-3	</td><td>	၁၆	</td><td>	၁၀	</td><td class="student-id">	၂၆	    </td></tr>
+  <tr><td>	Grade-4	</td><td>	၇	</td><td>	၅	</td><td class="student-id">	၁၂	    </td></tr>
+  <tr><td>	Grade-5	</td><td>	၆	</td><td>	၆	</td><td class="student-id">	၁၂	    </td></tr>
+</td><td class="student-id">	စုစုပေါင်း	</td><td class="student-id">	၅၇	</td><td class="student-id">	၃၇	</td><td class="student-id">	၉၄	    </td></tr> </table>
+
+<h1> 	KG	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၁၂၄	</td><td>	မောင်ရွှေထွန်းဇော်	</td><td>	29-Aug-2018	</td><td>	ဦးကျော်စိုးလှိုင်	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၁၂၅	</td><td>	မောင်ပြေတီမင်းလှိုင်	</td><td>	8-Aug-2019	</td><td>	ဦးတင်လှိုင်	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၁၃၆	</td><td>	မောင်မင်းစိုးဦး	</td><td>	4-Jun-2020	</td><td>	ဦးကျော်စိုးလင်း	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၁၃၇	</td><td>	မောင်ညီညီစစ်သွေး	</td><td>	7-Apr-2020	</td><td>	ဦးဟိန်းမင်းဇော်	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၁၃၈	</td><td>	မောင်နိုင်လင်းဇော်	</td><td>	2-Nov-2019	</td><td>	ဦးနိုင်မင်းစိုး	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၁၃၉	</td><td>	မောင်ယဉ်ဝေဦး	</td><td>	9-Oct-2019	</td><td>	ဦးစိုးဇော်	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၁၄၀	</td><td>	မောင်စိုင်းခန့်နောင်	</td><td>	29-Oct-2019	</td><td>	ဦးပြည့်ဇင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၁၄၁	</td><td>	မောင်ထက်ဝေဦး	</td><td>	22-Sep-2019	</td><td>	ဦးနိုင်လင်းအောင်	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၁၄၂	</td><td>	မောင်ကျော်ဇင်ဝင်း	</td><td>	17-Mar-2020	</td><td>	ဦးမောင်လှ	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၁၄၃	</td><td>	မောင်အောင်နွေဦး	</td><td>	22-Mar-2020	</td><td>	ဦးမောင်ဆန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၁၄၄	</td><td>	မောင်အာကာထက်မြတ်	</td><td>	25-Jul-2020	</td><td>	ဦးမျိုးအောင်	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၁၄၅	</td><td>	မခင်ဖူးပြည့်	</td><td>	14-Oct-2019	</td><td>	ဦးဖြိုးဖြိုးဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၃	</td><td class="student-id">	၀၁၄၆	</td><td>	မရတီလင်းလက်	</td><td>	29-Jan-2020	</td><td>	ဦးအောင်ကြီး	</td><td>		    </td></tr>
+  <tr><td>	၁၄	</td><td class="student-id">	၀၁၄၇	</td><td>	မမြင့်မိုရ်ဦး</td><td>	7-Nov-2019	</td><td>	ဦးဝေဖြိုးအောင်	</td><td>		    </td></tr> </table>
+
+<h1> 	ပထမတန်း	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၁၁၉	</td><td>	မောင်ထက်မြတ်အောင်	</td><td>	15-Oct-2018	</td><td>	ဦးထွန်းကျော်	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၁၂၀	</td><td>	မောင်ဇင်မင်းသန့်	</td><td>	18-Nov-2018	</td><td>	ဦးရဲအောင်	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၁၂၁	</td><td>	မောင်သော်ဇင်ဖုန်းခန့်	</td><td>	12-Jul-2019	</td><td>	ဦးမိုးသီး	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၁၂၂	</td><td>	မောင်ဝင်းထွန်းဟန်	</td><td>	23-May-2019	</td><td>	ဦးလင်းလင်း	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၁၂၃	</td><td>	မောင်ထွန်းလင်းဦး	</td><td>	11-Aug-2018	</td><td>	ဦးလှိုင်မျိုးဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၁၂၆	</td><td>	မောင်ရှိုင်းထက်အောင်	</td><td>	4-Aug-2018	</td><td>	ဦးရဲမင်း	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၁၂၇	</td><td>	မောင်ဟိန်းမင်းသူ	</td><td>	19-Jun-2019	</td><td>	ဦးကျော်မြ	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၁၁၅	</td><td>	မခင်မြင့်ဝေ	</td><td>	24-Dec-2013	</td><td>	ဦးကံထူး	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၁၂၈	</td><td>	မရတနာမိုး	</td><td>	13-Jun-2019	</td><td>	ဦးဇော်မင်းထိုက်	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၁၂၉	</td><td>	မဝင့်သိင်္ဂီထွန်း	</td><td>	17-Oct-2018	</td><td>	ဦးဖိုးသန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၁၃၀	</td><td>	မသွယ်သွယ်ငြိမ်း	</td><td>	28-Sep-2018	</td><td>	ဦးဆန်းဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၁၃၁	</td><td>	မလရိပ်ချို	</td><td>	9-Aug-2019	</td><td>	ဦးလင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၃	</td><td class="student-id">	၀၁၃၂	</td><td>	မခင်သဇင်ဖြိုး	</td><td>	30-Jul-2018	</td><td>	ဦးမြင့်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၄	</td><td class="student-id">	၀၁၃၃	</td><td>	မနဒီချမ်းမြေ့	</td><td>	28-Sep-2018	</td><td>	ဦးကိုကိုမောင်	</td><td>		    </td></tr> </table>
+
+<h1> 	ဒုတိယတန်း	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၀၇၆	</td><td>	မောင်စိုင်းနေလင်း	</td><td>	19-Aug-2017	</td><td>	ဦးကိုကိုလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၀၇၉	</td><td>	မောင်အောင်ဇော်ဖြိုး	</td><td>	15-Nov-2016	</td><td>	ဦးသန်းဇော်	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၀၉၃	</td><td>	မောင်ကောင်းဆက်မင်း	</td><td>	12-Jun-2018	</td><td>	ဦးမင်းဦး	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၀၉၄	</td><td>	မောင်တိုးတက်အောင်	</td><td>	14-Jul-2018	</td><td>	ဦးမင်းထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၀၉၅	</td><td>	မောင်လင်းထက်နိုင်	</td><td>	27-Apr-2017	</td><td>	ဦးမျိုးမင်း	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၀၉၆	</td><td>	မောင်မင်းကိုအောင်	</td><td>	8-Jan-2018	</td><td>	ဦးအောင်ဆန်း	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၀၉၇	</td><td>	မောင်ကောင်းခန့်ဇော်	</td><td>	29-Apr-2018	</td><td>	ဦးဇော်မင်းလွင်	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၀၉၈	</td><td>	မောင်ဇေယျဟိန်းကိုကို	</td><td>	7-Nov-2017	</td><td>	ဦးချစ်ကို	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၁၁၁	</td><td>	မောင်ထက်ဝေအောင်	</td><td>	6-Aug-2017	</td><td>	ဦးအောင်သီဟ	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၁၃၄	</td><td>	မောင်အောင်ရဲထွန်း	</td><td>	4-Aug-2018	</td><td>	ဦးရဲမင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၁၃၅	</td><td>	မောင်ဟိန်းသီဟစံ	</td><td>	9-Mar-2017	</td><td>	ဦးဝင်းမင်းထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၀၈၇	</td><td>	မအေးစံသူ	</td><td>	31-Jan-2016	</td><td>	ဦးဇော်မင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၃	</td><td class="student-id">	၀၀၉၉	</td><td>	မတိုးရတီဝင်း	</td><td>	5-Aug-2017	</td><td>	ဦးဆန်းမင်းနိုင်	</td><td>		    </td></tr>
+  <tr><td>	၁၄	</td><td class="student-id">	၀၁၀၀	</td><td>	မစုလတ်နန္ဒာ	</td><td>	23-Jan-2018	</td><td>	ဦးဇော်လတ်	</td><td>		    </td></tr>
+  <tr><td>	၁၅	</td><td class="student-id">	၀၁၀၁	</td><td>	မသီသီခိုင်	</td><td>	8-Apr-2018	</td><td>	ဦးဆန်းဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၆	</td><td class="student-id">	၀၁၄၈	</td><td>	မပိုးရတီရဲရင့်	</td><td>	9-Jul-2018	</td><td>	ဦးရဲရင့်အောင်	</td><td>		    </td></tr>
+  <tr><td>	၁၇	</td><td class="student-id">	၀၁၅၁	</td><td>	မချယ်ရီပိုပို	</td><td>	0-Jan-1900	</td><td>	0	</td><td>		    </td></tr> </table><h1> 	တတိယတန်း	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၀၆၇	</td><td>	မောင်ထက်ဝေထွန်း	</td><td>	28-Apr-2016	</td><td>	ဦးရင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၀၆၈	</td><td>	မောင်မိုးထက်ဇော်	</td><td>	18-Feb-2015	</td><td>	ဦးဇော်နိုင်	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၀၇၂	</td><td>	မောင်စည်သူထွန်း	</td><td>	17-Oct-2015	</td><td>	ဦးခင်မောင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၀၇၃	</td><td>	မောင်သန်းဝေထွန်း	</td><td>	11-Mar-2016	</td><td>	ဦးသက်နောင်ဦး	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၀၇၄	</td><td>	မောင်သန့်ဇင်ဖြိုး	</td><td>	31-Mar-2017	</td><td>	ဦးသိန်းဇော်လင်း	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၀၇၅	</td><td>	မောင်ဖြိုးမင်းပိုင်	</td><td>	1-Jun-2017	</td><td>	ဦးအောင်မြင့်	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၀၇၇	</td><td>	မောင်အေးမင်းထက်	</td><td>	22-Feb-2015	</td><td>	ဦးသန်းမင်းနိုင်	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၀၇၈	</td><td>	မောင်မြင့်မြတ်သူ	</td><td>	24-Dec-2015	</td><td>	ဦးကျော်မြ	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၀၈၀	</td><td>	မောင်ပြည့်ဖြိုးအောင်	</td><td>	17-Sep-2015	</td><td>	ဦးထွန်းအေး	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၁၀၂	</td><td>	မောင်ရင်ဝေလင်း	</td><td>	9-Mar-2016	</td><td>	ဦးထွန်းရွှေ	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၁၀၃	</td><td>	မောင်လွမ်းဝေလွင်	</td><td>	22-Jun-2016	</td><td>	ဦးနန္ဒာအောင်	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၁၀၄	</td><td>	မောင်ဝင်းထွန်းအောင်	</td><td>	21-Sep-2016	</td><td>	ဦးစောထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၃	</td><td class="student-id">	၀၁၀၅	</td><td>	မောင်ထက်ဝေနိုင်	</td><td>	24-Dec-2016	</td><td>	ဦးဝင်းမြိုင်	</td><td>		    </td></tr>
+  <tr><td>	၁၄	</td><td class="student-id">	၀၁၀၆	</td><td>	မောင်ကျော်ဝေလင်း	</td><td>	13-Jul-2015	</td><td>	ဦးနိုင်မင်းစိုး	</td><td>		    </td></tr>
+  <tr><td>	၁၅	</td><td class="student-id">	၀၁၀၇	</td><td>	မောင်မြင့်ဝင်းထွန်း	</td><td>	17-Mar-2016	</td><td>	ဦးမောင်ကြိုင်	</td><td>		    </td></tr>
+  <tr><td>	၁၆	</td><td class="student-id">	၀၁၀၉	</td><td>	မောင်ခန့်သူကို	</td><td>	27-Jul-2015	</td><td>	ဦးအောင်ဆန်းမင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၇	</td><td class="student-id">	၀၀၆၀	</td><td>	မမီမီဇော်	</td><td>	13-Mar-2014	</td><td>	ဦးခင်မောင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၈	</td><td class="student-id">	၀၀၆၁	</td><td>	မသီသီဆန်း	</td><td>	29-Apr-2014	</td><td>	ဦးဆန်းဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၉	</td><td class="student-id">	၀၀၈၁	</td><td>	မအေးမြင့်သူ	</td><td>	21-Sep-2014	</td><td>	ဦးလင်းလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၀	</td><td class="student-id">	၀၀၈၃	</td><td>	မအေးမြင့်သူ	</td><td>	29-May-2016	</td><td>	ဦးဆန်းကျော်	</td><td>		    </td></tr>
+  <tr><td>	၂၁	</td><td class="student-id">	၀၀၈၅	</td><td>	မဥမ္မာထွေး	</td><td>	21-Nov-2016	</td><td>	ဦးဇော်ဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၂	</td><td class="student-id">	၀၀၈၈	</td><td>	မခိုင်ဇင်ဆွေ	</td><td>	14-Jan-2016	</td><td>	ဦးလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၃	</td><td class="student-id">	၀၀၉၀	</td><td>	မအေးအေးအောင်	</td><td>	29-Nov-2015	</td><td>	ဦးဆန်းလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၄	</td><td class="student-id">	၀၀၉၁	</td><td>	မဝင်းစန္ဒာ	</td><td>	24-Jun-2014	</td><td>	ဦးကံရွှေ	</td><td>		    </td></tr>
+  <tr><td>	၂၅	</td><td class="student-id">	၀၁၁၆	</td><td>	မဇင်ဝေလင်း	</td><td>	1-Apr-2016	</td><td>	ဦးဆန်းလင်းဦး	</td><td>		    </td></tr>
+  <tr><td>	၂၆	</td><td class="student-id">	၀၁၄၉	</td><td>	မချူးရတီဇော်	</td><td>	5-Jun-2017	</td><td>	ဦးဝင်းဇော်ဦး	</td><td>		    </td></tr> </table>
+
+
+<h1> 	တတိယတန်း	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၀၆၇	</td><td>	မောင်ထက်ဝေထွန်း	</td><td>	28-Apr-2016	</td><td>	ဦးရင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၀၆၈	</td><td>	မောင်မိုးထက်ဇော်	</td><td>	18-Feb-2015	</td><td>	ဦးဇော်နိုင်	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၀၇၂	</td><td>	မောင်စည်သူထွန်း	</td><td>	17-Oct-2015	</td><td>	ဦးခင်မောင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၀၇၃	</td><td>	မောင်သန်းဝေထွန်း	</td><td>	11-Mar-2016	</td><td>	ဦးသက်နောင်ဦး	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၀၇၄	</td><td>	မောင်သန့်ဇင်ဖြိုး	</td><td>	31-Mar-2017	</td><td>	ဦးသိန်းဇော်လင်း	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၀၇၅	</td><td>	မောင်ဖြိုးမင်းပိုင်	</td><td>	1-Jun-2017	</td><td>	ဦးအောင်မြင့်	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၀၇၇	</td><td>	မောင်အေးမင်းထက်	</td><td>	22-Feb-2015	</td><td>	ဦးသန်းမင်းနိုင်	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၀၇၈	</td><td>	မောင်မြင့်မြတ်သူ	</td><td>	24-Dec-2015	</td><td>	ဦးကျော်မြ	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၀၈၀	</td><td>	မောင်ပြည့်ဖြိုးအောင်	</td><td>	17-Sep-2015	</td><td>	ဦးထွန်းအေး	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၁၀၂	</td><td>	မောင်ရင်ဝေလင်း	</td><td>	9-Mar-2016	</td><td>	ဦးထွန်းရွှေ	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၁၀၃	</td><td>	မောင်လွမ်းဝေလွင်	</td><td>	22-Jun-2016	</td><td>	ဦးနန္ဒာအောင်	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၁၀၄	</td><td>	မောင်ဝင်းထွန်းအောင်	</td><td>	21-Sep-2016	</td><td>	ဦးစောထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၃	</td><td class="student-id">	၀၁၀၅	</td><td>	မောင်ထက်ဝေနိုင်	</td><td>	24-Dec-2016	</td><td>	ဦးဝင်းမြိုင်	</td><td>		    </td></tr>
+  <tr><td>	၁၄	</td><td class="student-id">	၀၁၀၆	</td><td>	မောင်ကျော်ဝေလင်း	</td><td>	13-Jul-2015	</td><td>	ဦးနိုင်မင်းစိုး	</td><td>		    </td></tr>
+  <tr><td>	၁၅	</td><td class="student-id">	၀၁၀၇	</td><td>	မောင်မြင့်ဝင်းထွန်း	</td><td>	17-Mar-2016	</td><td>	ဦးမောင်ကြိုင်	</td><td>		    </td></tr>
+  <tr><td>	၁၆	</td><td class="student-id">	၀၁၀၉	</td><td>	မောင်ခန့်သူကို	</td><td>	27-Jul-2015	</td><td>	ဦးအောင်ဆန်းမင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၇	</td><td class="student-id">	၀၀၆၀	</td><td>	မမီမီဇော်	</td><td>	13-Mar-2014	</td><td>	ဦးခင်မောင်ထွန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၈	</td><td class="student-id">	၀၀၆၁	</td><td>	မသီသီဆန်း	</td><td>	29-Apr-2014	</td><td>	ဦးဆန်းဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၉	</td><td class="student-id">	၀၀၈၁	</td><td>	မအေးမြင့်သူ	</td><td>	21-Sep-2014	</td><td>	ဦးလင်းလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၀	</td><td class="student-id">	၀၀၈၃	</td><td>	မအေးမြင့်သူ	</td><td>	29-May-2016	</td><td>	ဦးဆန်းကျော်	</td><td>		    </td></tr>
+  <tr><td>	၂၁	</td><td class="student-id">	၀၀၈၅	</td><td>	မဥမ္မာထွေး	</td><td>	21-Nov-2016	</td><td>	ဦးဇော်ဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၂	</td><td class="student-id">	၀၀၈၈	</td><td>	မခိုင်ဇင်ဆွေ	</td><td>	14-Jan-2016	</td><td>	ဦးလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၃	</td><td class="student-id">	၀၀၉၀	</td><td>	မအေးအေးအောင်	</td><td>	29-Nov-2015	</td><td>	ဦးဆန်းလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂၄	</td><td class="student-id">	၀၀၉၁	</td><td>	မဝင်းစန္ဒာ	</td><td>	24-Jun-2014	</td><td>	ဦးကံရွှေ	</td><td>		    </td></tr>
+  <tr><td>	၂၅	</td><td class="student-id">	၀၁၁၆	</td><td>	မဇင်ဝေလင်း	</td><td>	1-Apr-2016	</td><td>	ဦးဆန်းလင်းဦး	</td><td>		    </td></tr>
+  <tr><td>	၂၆	</td><td class="student-id">	၀၁၄၉	</td><td>	မချူးရတီဇော်	</td><td>	5-Jun-2017	</td><td>	ဦးဝင်းဇော်ဦး	</td><td>		    </td></tr> </table>
+
+<h1> 	စတုတ္ထတန်း	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၀၃၄	</td><td>	မောင်သိန်းထိုက်အောင်	</td><td>	12-Jul-2012	</td><td>	ဦးဇော်မင်းထိုက်	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၀၃၇	</td><td>	မောင်ခန့်စည်သူ	</td><td>	14-Nov-2011	</td><td>	ဦးဇော်မျိုးထက်	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၀၄၃	</td><td>	မောင်ဆန်းဝေလင်း	</td><td>	10-Apr-2013	</td><td>	ဦးထွန်းရွှေ	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၀၄၅	</td><td>	မောင်ဇေယံဦး	</td><td>	26-Jul-2013	</td><td>	ဦးထွန်းထွန်းဦး	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၀၄၇	</td><td>	မောင်ကျော်စွာထက်	</td><td>	10-Aug-2013	</td><td>	ဦးဇော်ဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၁၁၈	</td><td>	မောင်အာကာဟိန်းကိုကို	</td><td>	23-Mar-2014	</td><td>	ဦးချစ်ကို	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၁၅၀	</td><td>	မောင်ဂျွန်ယောင်ဖြိုး	</td><td>	4-Mar-2015	</td><td>	ဦးခိုင်ဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၀၄၉	</td><td>	မအိရွှေဇင်	</td><td>	22-Oct-2012	</td><td>	ဦးသန်းဇော်	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၀၅၀	</td><td>	မစုမွန်ထွေး	</td><td>	8-Jan-2013	</td><td>	ဦးကျော်မြ	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၀၅၂	</td><td>	မချစ်ပိုးဥ	</td><td>	15-Oct-2012	</td><td>	ဦးစိုးတင့်	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၀၇၀	</td><td>	မဇွန်ပွင့်ဖြူ	</td><td>	17-Sep-2014	</td><td>	ဦးမောင်ဆန်း	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၀၈၆	</td><td>	မဇင်ဝင်းသူ	</td><td>	30-Nov-2015	</td><td>	ဦးကိုကိုမောင်	</td><td>		    </td></tr> </table>
+
+<h1> 	ပဉ္စမတန်း	</h1>										
+<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
+  <tr><td>	၁	</td><td class="student-id">	၀၀၃၃	</td><td>	မောင်မိုးသက်နိုင်	</td><td>	26-May-2012	</td><td>	ဦးလင်း	</td><td>		    </td></tr>
+  <tr><td>	၂	</td><td class="student-id">	၀၀၃၈	</td><td>	မောင်အောင်သူဆန်း	</td><td>	12-Oct-2011	</td><td>	ဦးဝင်းဌေး	</td><td>		    </td></tr>
+  <tr><td>	၃	</td><td class="student-id">	၀၀၃၉	</td><td>	မောင်ဝင်းဇော်ငြိမ်း	</td><td>	30-Jul-2012	</td><td>	ဦးငြိမ်းငွေ	</td><td>		    </td></tr>
+  <tr><td>	၄	</td><td class="student-id">	၀၀၄၀	</td><td>	မောင်ဆန်းမြင့်ဝေ	</td><td>	13-Jul-2012	</td><td>	ဦးဝင်းမြိုင်	</td><td>		    </td></tr>
+  <tr><td>	၅	</td><td class="student-id">	၀၀၄၁	</td><td>	မောင်အောင်ဇော်ငြိမ်း	</td><td>	15-Jul-2012	</td><td>	ဦးဆန်းလင်းဦး	</td><td>		    </td></tr>
+  <tr><td>	၆	</td><td class="student-id">	၀၀၆၆	</td><td>	မောင်သိန်းသန်းဇော်	</td><td>	24-Feb-2012	</td><td>	ဦးဇော်လတ်	</td><td>		    </td></tr>
+  <tr><td>	၇	</td><td class="student-id">	၀၀၀၁	</td><td>	မခင်ယုယုထွေး	</td><td>	14-Feb-2011	</td><td>	ဦးနိုင်းလင်း	</td><td>		    </td></tr>
+  <tr><td>	၈	</td><td class="student-id">	၀၀၂၉	</td><td>	မခင်စန္ဒာ	</td><td>	25-Oct-2011	</td><td>	ဦးကံရွှေ	</td><td>		    </td></tr>
+  <tr><td>	၉	</td><td class="student-id">	၀၀၅၁	</td><td>	မပုန်းညက်ဖြူ	</td><td>	29-Jan-2013	</td><td>	ဦးဝင်းကိုနိုင်	</td><td>		    </td></tr>
+  <tr><td>	၁၀	</td><td class="student-id">	၀၀၅၅	</td><td>	မစုပုံချစ်	</td><td>	12-Oct-2012	</td><td>	ဦးအောင်ချမ်း	</td><td>		    </td></tr>
+  <tr><td>	၁၁	</td><td class="student-id">	၀၀၅၉	</td><td>	မတွယ်တာမိုး	</td><td>	24-Jan-2014	</td><td>	ဦးနိုင်ဝင်း	</td><td>		    </td></tr>
+  <tr><td>	၁၂	</td><td class="student-id">	၀၀၆၂	</td><td>	မသိမ့်သိမ့်စိုး	</td><td>	12-Jul-2014	</td><td>	ဦးအောင်မြင့်	</td><td>		    </td></tr> </table>
+
+
+
+
+
+
+
+
+
+
+        </div>
+
+        <!-- Page 3 - Photo Gallery -->
+        <div id="page3" class="page">
+            <h2 class="table-title">Photo Gallery</h2>
+            <div class="photo-gallery">
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="School Building">
+                    <div class="photo-caption">School Building</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Classroom">
+                    <div class="photo-caption">Classroom</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1522661067900-ab829854a57f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Students Learning">
+                    <div class="photo-caption">Students Learning</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="School Event">
+                    <div class="photo-caption">School Event</div>
+                </div>
+                <div class="photo-item">
+                    <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Playground">
+                    <div class="photo-caption">Playground</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pinch-to-zoom functionality
+        let initialDistance = 0;
+        let currentScale = 1;
+        const minScale = 0.5;
+        const maxScale = 3;
+        const zoomIndicator = document.getElementById('zoom-indicator');
+        const zoomHelp = document.getElementById('zoom-help');
+
+        function showZoomHelp() {
+            zoomHelp.style.display = 'block';
+            setTimeout(() => {
+                zoomHelp.style.display = 'none';
+            }, 3000);
+        }
+
+        function updateZoomIndicator() {
+            zoomIndicator.textContent = Math.round(currentScale * 100) + '%';
+            zoomIndicator.style.display = 'block';
+            setTimeout(() => {
+                zoomIndicator.style.display = 'none';
+            }, 1500);
+        }
+
+        function handleTouchStart(e) {
+            if (e.touches.length === 2) {
+                initialDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+            }
+        }
+
+        function handleTouchMove(e) {
+            if (e.touches.length === 2) {
+                e.preventDefault();
+                
+                const currentDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+
+                if (initialDistance > 0) {
+                    const scale = currentDistance / initialDistance;
+                    const newScale = Math.max(minScale, Math.min(maxScale, currentScale * scale));
+                    
+                    if (newScale !== currentScale) {
+                        currentScale = newScale;
+                        document.body.style.transform = `scale(${currentScale})`;
+                        document.body.style.transformOrigin = '0 0';
+                        updateZoomIndicator();
+                    }
+                }
+                
+                initialDistance = currentDistance;
+            }
+        }
+
+        function handleTouchEnd() {
+            initialDistance = 0;
+        }
+
+        // Add touch event listeners
+        document.addEventListener('touchstart', handleTouchStart, { passive: false });
+        document.addEventListener('touchmove', handleTouchMove, { passive: false });
+        document.addEventListener('touchend', handleTouchEnd);
+
+        // Show help message on first touch
+        let firstTouch = true;
+        document.addEventListener('touchstart', () => {
+            if (firstTouch) {
+                showZoomHelp();
+                firstTouch = false;
+            }
+        });
+
+        // Password verification
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            const password = document.getElementById('password-input').value;
+            const errorMessage = document.getElementById('error-message');
+            
+            // Check if password is correct (using 123456 as example)
+            if (password === '162018') {
+                document.getElementById('password-page').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                showZoomHelp();
+            } else {
+                errorMessage.style.display = 'block';
+                document.getElementById('password-input').value = '';
+            }
+        });
+
+        // Allow pressing Enter to submit password
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('submit-btn').click();
+            }
+        });
+
+        // Navigation functions
+        document.getElementById('page1-btn').addEventListener('click', function() {
+            showPage('page1');
+            setActiveButton('page1-btn');
+        });
+
+        document.getElementById('page2-btn').addEventListener('click', function() {
+            showPage('page2');
+            setActiveButton('page2-btn');
+        });
+
+        document.getElementById('page3-btn').addEventListener('click', function() {
+            showPage('page3');
+            setActiveButton('page3-btn');
+        });
+
+        // Function to show selected page and hide others
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Function to set active button
+        function setActiveButton(buttonId) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            document.getElementById(buttonId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
