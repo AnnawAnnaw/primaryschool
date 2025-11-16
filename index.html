@@ -14,7 +14,7 @@
 
         body {
             background: linear-gradient(135deg, white);
-            background-size: 400% 400%;
+            background-size: 100% 100%;
             animation: gradient 15s ease infinite;
             min-height: 100vh;
             color: #333;
@@ -77,6 +77,14 @@
             font-size: 20px;
             color: #ffcc00;
         }
+        
+        h2 {
+            margin-bottom: 10px;
+            font-size: 40px;
+            color: mediumslateblue;
+        }
+
+
 
         .school-info {
             margin-bottom: 25px;
@@ -97,7 +105,7 @@
         }
 
         .submit-btn {
-            width: 100%;
+            width: 80%;
             padding: 15px;
             background-color: #4CAF50;
             color: white;
@@ -120,11 +128,12 @@
 
         .main-content {
             display: none;
-            width: 95%;
+            width: 200%;
+            height:35vh;
             max-width: 1200px;
             margin: 20px auto;
             padding: 20px;
-            background-color: white;
+            background-color: navajowhite;
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
@@ -195,6 +204,10 @@
             background-color: #e9ecef;
         }
 
+
+
+
+
         .student-id {
             color: red;
             font-weight: bold;
@@ -250,6 +263,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Zoom Indicator -->
     <div class="zoom-indicator" id="zoom-indicator">100%</div>
@@ -267,19 +281,24 @@
   <h1>အခြေခံပညာမူလတန်းကျောင်း</h1>
 <h1>ကညို့ကျေးရွာ</h1>
         </div>
-        <input type="password" id="password-input" class="password-input" placeholder="Enter 6-digit password" maxlength="6">
+        <input type="password" id="password-input" class="password-input" placeholder="Enter password" maxlength="6">
         <button id="submit-btn" class="submit-btn">Submit</button>
-        <div id="error-message" class="error-message">Incorrect password. Please try again.</div>
+        <div id="error-message" class="error-message">Password မှားယွင်းနေပါသည်။</div>
     </div>
 
     <!-- Main Content (after password) -->
     <div id="main-content" class="main-content">
-        <h1 class="page-title">Shan State Primary School</h1>
+        <h1 class="page-title">အ.မ.က - ကညို့</h1>
         
         <!-- Navigation Buttons -->
         <div class="button-container">
-            <button id="page1-btn" class="nav-btn active">Student List</button>
-            <button id="page2-btn" class="nav-btn">School Data</button>
+            <button id="page1-btn" class="nav-btn active">"ခ"စာရင်း</button>
+            
+            
+            <button id="page2-btn" class="nav-btn">
+                ကျောင်းသားစာရင်း
+                </button>
+                
             <button id="page3-btn" class="nav-btn">Photo Gallery</button>
         </div>
 
@@ -452,15 +471,10 @@
 <tr><td class="student-id">	၀၁၄၉	</td>  <td>	မချူးရတီဇော်	</td>  <td>	ဦးဝင်းဇော်ဦး	</td>  <td>	5 June 2017	</td>  <td>	-	</td></tr>
 <tr><td class="student-id">	၀၁၅၀	</td>  <td>	မောင်ဂျွန်ယောင်ဖြိုး	</td>  <td>	ဦးခိုင်ဝင်း	</td>  <td>	4 March 2015	</td>  <td>	-	</td></tr>
 <tr><td class="student-id">	၀၁၅၁	</td>  <td>	မချယ်ရီပိုပို	</td>  <td>		</td>  <td>		</td>  <td>	-	</td></tr>
-              
-                  
-                    
-                    
+       
                 </tbody>
             </table>
         </div>
-
-
 
 
 
@@ -479,7 +493,7 @@
   <tr><td>	Grade-5	</td><td>	၆	</td><td>	၆	</td><td class="student-id">	၁၂	    </td></tr>
 </td><td class="student-id">	စုစုပေါင်း	</td><td class="student-id">	၅၇	</td><td class="student-id">	၃၇	</td><td class="student-id">	၉၄	    </td></tr> </table>
 
-<h1> 	KG	</h1>										
+<h2> 	KG	</h2>										
 <table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
   <tr><td>	၁	</td><td class="student-id">	၀၁၂၄	</td><td>	မောင်ရွှေထွန်းဇော်	</td><td>	29-Aug-2018	</td><td>	ဦးကျော်စိုးလှိုင်	</td><td>		    </td></tr>
   <tr><td>	၂	</td><td class="student-id">	၀၁၂၅	</td><td>	မောင်ပြေတီမင်းလှိုင်	</td><td>	8-Aug-2019	</td><td>	ဦးတင်လှိုင်	</td><td>		    </td></tr>
@@ -496,7 +510,7 @@
   <tr><td>	၁၃	</td><td class="student-id">	၀၁၄၆	</td><td>	မရတီလင်းလက်	</td><td>	29-Jan-2020	</td><td>	ဦးအောင်ကြီး	</td><td>		    </td></tr>
   <tr><td>	၁၄	</td><td class="student-id">	၀၁၄၇	</td><td>	မမြင့်မိုရ်ဦး</td><td>	7-Nov-2019	</td><td>	ဦးဝေဖြိုးအောင်	</td><td>		    </td></tr> </table>
 
-<h1> 	ပထမတန်း	</h1>										
+<h2> 	ပထမတန်း	</h2>								
 <table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
   <tr><td>	၁	</td><td class="student-id">	၀၁၁၉	</td><td>	မောင်ထက်မြတ်အောင်	</td><td>	15-Oct-2018	</td><td>	ဦးထွန်းကျော်	</td><td>		    </td></tr>
   <tr><td>	၂	</td><td class="student-id">	၀၁၂၀	</td><td>	မောင်ဇင်မင်းသန့်	</td><td>	18-Nov-2018	</td><td>	ဦးရဲအောင်	</td><td>		    </td></tr>
@@ -513,7 +527,7 @@
   <tr><td>	၁၃	</td><td class="student-id">	၀၁၃၂	</td><td>	မခင်သဇင်ဖြိုး	</td><td>	30-Jul-2018	</td><td>	ဦးမြင့်ထွန်း	</td><td>		    </td></tr>
   <tr><td>	၁၄	</td><td class="student-id">	၀၁၃၃	</td><td>	မနဒီချမ်းမြေ့	</td><td>	28-Sep-2018	</td><td>	ဦးကိုကိုမောင်	</td><td>		    </td></tr> </table>
 
-<h1> 	ဒုတိယတန်း	</h1>										
+<h2> 	ဒုတိယတန်း	</h2>									
 <table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
   <tr><td>	၁	</td><td class="student-id">	၀၀၇၆	</td><td>	မောင်စိုင်းနေလင်း	</td><td>	19-Aug-2017	</td><td>	ဦးကိုကိုလင်း	</td><td>		    </td></tr>
   <tr><td>	၂	</td><td class="student-id">	၀၀၇၉	</td><td>	မောင်အောင်ဇော်ဖြိုး	</td><td>	15-Nov-2016	</td><td>	ဦးသန်းဇော်	</td><td>		    </td></tr>
@@ -531,7 +545,13 @@
   <tr><td>	၁၄	</td><td class="student-id">	၀၁၀၀	</td><td>	မစုလတ်နန္ဒာ	</td><td>	23-Jan-2018	</td><td>	ဦးဇော်လတ်	</td><td>		    </td></tr>
   <tr><td>	၁၅	</td><td class="student-id">	၀၁၀၁	</td><td>	မသီသီခိုင်	</td><td>	8-Apr-2018	</td><td>	ဦးဆန်းဝင်း	</td><td>		    </td></tr>
   <tr><td>	၁၆	</td><td class="student-id">	၀၁၄၈	</td><td>	မပိုးရတီရဲရင့်	</td><td>	9-Jul-2018	</td><td>	ဦးရဲရင့်အောင်	</td><td>		    </td></tr>
-  <tr><td>	၁၇	</td><td class="student-id">	၀၁၅၁	</td><td>	မချယ်ရီပိုပို	</td><td>	0-Jan-1900	</td><td>	0	</td><td>		    </td></tr> </table><h1> 	တတိယတန်း	</h1>										
+  <tr><td>	၁၇	</td><td class="student-id">	၀၁၅၁	</td><td>	မချယ်ရီပိုပို	</td><td>	0-Jan-1900	</td><td>	0	</td><td>		    </td></tr> </table>
+
+
+
+
+
+<h2> 	တတိယတန်း	</h2>										
 <table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
   <tr><td>	၁	</td><td class="student-id">	၀၀၆၇	</td><td>	မောင်ထက်ဝေထွန်း	</td><td>	28-Apr-2016	</td><td>	ဦးရင်ထွန်း	</td><td>		    </td></tr>
   <tr><td>	၂	</td><td class="student-id">	၀၀၆၈	</td><td>	မောင်မိုးထက်ဇော်	</td><td>	18-Feb-2015	</td><td>	ဦးဇော်နိုင်	</td><td>		    </td></tr>
@@ -560,37 +580,7 @@
   <tr><td>	၂၅	</td><td class="student-id">	၀၁၁၆	</td><td>	မဇင်ဝေလင်း	</td><td>	1-Apr-2016	</td><td>	ဦးဆန်းလင်းဦး	</td><td>		    </td></tr>
   <tr><td>	၂၆	</td><td class="student-id">	၀၁၄၉	</td><td>	မချူးရတီဇော်	</td><td>	5-Jun-2017	</td><td>	ဦးဝင်းဇော်ဦး	</td><td>		    </td></tr> </table>
 
-
-<h1> 	တတိယတန်း	</h1>										
-<table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
-  <tr><td>	၁	</td><td class="student-id">	၀၀၆၇	</td><td>	မောင်ထက်ဝေထွန်း	</td><td>	28-Apr-2016	</td><td>	ဦးရင်ထွန်း	</td><td>		    </td></tr>
-  <tr><td>	၂	</td><td class="student-id">	၀၀၆၈	</td><td>	မောင်မိုးထက်ဇော်	</td><td>	18-Feb-2015	</td><td>	ဦးဇော်နိုင်	</td><td>		    </td></tr>
-  <tr><td>	၃	</td><td class="student-id">	၀၀၇၂	</td><td>	မောင်စည်သူထွန်း	</td><td>	17-Oct-2015	</td><td>	ဦးခင်မောင်ထွန်း	</td><td>		    </td></tr>
-  <tr><td>	၄	</td><td class="student-id">	၀၀၇၃	</td><td>	မောင်သန်းဝေထွန်း	</td><td>	11-Mar-2016	</td><td>	ဦးသက်နောင်ဦး	</td><td>		    </td></tr>
-  <tr><td>	၅	</td><td class="student-id">	၀၀၇၄	</td><td>	မောင်သန့်ဇင်ဖြိုး	</td><td>	31-Mar-2017	</td><td>	ဦးသိန်းဇော်လင်း	</td><td>		    </td></tr>
-  <tr><td>	၆	</td><td class="student-id">	၀၀၇၅	</td><td>	မောင်ဖြိုးမင်းပိုင်	</td><td>	1-Jun-2017	</td><td>	ဦးအောင်မြင့်	</td><td>		    </td></tr>
-  <tr><td>	၇	</td><td class="student-id">	၀၀၇၇	</td><td>	မောင်အေးမင်းထက်	</td><td>	22-Feb-2015	</td><td>	ဦးသန်းမင်းနိုင်	</td><td>		    </td></tr>
-  <tr><td>	၈	</td><td class="student-id">	၀၀၇၈	</td><td>	မောင်မြင့်မြတ်သူ	</td><td>	24-Dec-2015	</td><td>	ဦးကျော်မြ	</td><td>		    </td></tr>
-  <tr><td>	၉	</td><td class="student-id">	၀၀၈၀	</td><td>	မောင်ပြည့်ဖြိုးအောင်	</td><td>	17-Sep-2015	</td><td>	ဦးထွန်းအေး	</td><td>		    </td></tr>
-  <tr><td>	၁၀	</td><td class="student-id">	၀၁၀၂	</td><td>	မောင်ရင်ဝေလင်း	</td><td>	9-Mar-2016	</td><td>	ဦးထွန်းရွှေ	</td><td>		    </td></tr>
-  <tr><td>	၁၁	</td><td class="student-id">	၀၁၀၃	</td><td>	မောင်လွမ်းဝေလွင်	</td><td>	22-Jun-2016	</td><td>	ဦးနန္ဒာအောင်	</td><td>		    </td></tr>
-  <tr><td>	၁၂	</td><td class="student-id">	၀၁၀၄	</td><td>	မောင်ဝင်းထွန်းအောင်	</td><td>	21-Sep-2016	</td><td>	ဦးစောထွန်း	</td><td>		    </td></tr>
-  <tr><td>	၁၃	</td><td class="student-id">	၀၁၀၅	</td><td>	မောင်ထက်ဝေနိုင်	</td><td>	24-Dec-2016	</td><td>	ဦးဝင်းမြိုင်	</td><td>		    </td></tr>
-  <tr><td>	၁၄	</td><td class="student-id">	၀၁၀၆	</td><td>	မောင်ကျော်ဝေလင်း	</td><td>	13-Jul-2015	</td><td>	ဦးနိုင်မင်းစိုး	</td><td>		    </td></tr>
-  <tr><td>	၁၅	</td><td class="student-id">	၀၁၀၇	</td><td>	မောင်မြင့်ဝင်းထွန်း	</td><td>	17-Mar-2016	</td><td>	ဦးမောင်ကြိုင်	</td><td>		    </td></tr>
-  <tr><td>	၁၆	</td><td class="student-id">	၀၁၀၉	</td><td>	မောင်ခန့်သူကို	</td><td>	27-Jul-2015	</td><td>	ဦးအောင်ဆန်းမင်း	</td><td>		    </td></tr>
-  <tr><td>	၁၇	</td><td class="student-id">	၀၀၆၀	</td><td>	မမီမီဇော်	</td><td>	13-Mar-2014	</td><td>	ဦးခင်မောင်ထွန်း	</td><td>		    </td></tr>
-  <tr><td>	၁၈	</td><td class="student-id">	၀၀၆၁	</td><td>	မသီသီဆန်း	</td><td>	29-Apr-2014	</td><td>	ဦးဆန်းဝင်း	</td><td>		    </td></tr>
-  <tr><td>	၁၉	</td><td class="student-id">	၀၀၈၁	</td><td>	မအေးမြင့်သူ	</td><td>	21-Sep-2014	</td><td>	ဦးလင်းလင်း	</td><td>		    </td></tr>
-  <tr><td>	၂၀	</td><td class="student-id">	၀၀၈၃	</td><td>	မအေးမြင့်သူ	</td><td>	29-May-2016	</td><td>	ဦးဆန်းကျော်	</td><td>		    </td></tr>
-  <tr><td>	၂၁	</td><td class="student-id">	၀၀၈၅	</td><td>	မဥမ္မာထွေး	</td><td>	21-Nov-2016	</td><td>	ဦးဇော်ဝင်း	</td><td>		    </td></tr>
-  <tr><td>	၂၂	</td><td class="student-id">	၀၀၈၈	</td><td>	မခိုင်ဇင်ဆွေ	</td><td>	14-Jan-2016	</td><td>	ဦးလင်း	</td><td>		    </td></tr>
-  <tr><td>	၂၃	</td><td class="student-id">	၀၀၉၀	</td><td>	မအေးအေးအောင်	</td><td>	29-Nov-2015	</td><td>	ဦးဆန်းလင်း	</td><td>		    </td></tr>
-  <tr><td>	၂၄	</td><td class="student-id">	၀၀၉၁	</td><td>	မဝင်းစန္ဒာ	</td><td>	24-Jun-2014	</td><td>	ဦးကံရွှေ	</td><td>		    </td></tr>
-  <tr><td>	၂၅	</td><td class="student-id">	၀၁၁၆	</td><td>	မဇင်ဝေလင်း	</td><td>	1-Apr-2016	</td><td>	ဦးဆန်းလင်းဦး	</td><td>		    </td></tr>
-  <tr><td>	၂၆	</td><td class="student-id">	၀၁၄၉	</td><td>	မချူးရတီဇော်	</td><td>	5-Jun-2017	</td><td>	ဦးဝင်းဇော်ဦး	</td><td>		    </td></tr> </table>
-
-<h1> 	စတုတ္ထတန်း	</h1>										
+<h2> 	စတုတ္ထတန်း </h2>										
 <table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
   <tr><td>	၁	</td><td class="student-id">	၀၀၃၄	</td><td>	မောင်သိန်းထိုက်အောင်	</td><td>	12-Jul-2012	</td><td>	ဦးဇော်မင်းထိုက်	</td><td>		    </td></tr>
   <tr><td>	၂	</td><td class="student-id">	၀၀၃၇	</td><td>	မောင်ခန့်စည်သူ	</td><td>	14-Nov-2011	</td><td>	ဦးဇော်မျိုးထက်	</td><td>		    </td></tr>
@@ -605,7 +595,7 @@
   <tr><td>	၁၁	</td><td class="student-id">	၀၀၇၀	</td><td>	မဇွန်ပွင့်ဖြူ	</td><td>	17-Sep-2014	</td><td>	ဦးမောင်ဆန်း	</td><td>		    </td></tr>
   <tr><td>	၁၂	</td><td class="student-id">	၀၀၈၆	</td><td>	မဇင်ဝင်းသူ	</td><td>	30-Nov-2015	</td><td>	ဦးကိုကိုမောင်	</td><td>		    </td></tr> </table>
 
-<h1> 	ပဉ္စမတန်း	</h1>										
+<h2> 	ပဉ္စမတန်း </h2>							
 <table> <tr> <th>	စဉ်	</th><th>	ကျောင်းဝင်နံပါတ်	</th><th>	အမည်	</th><th>	မွေးသက္ကရာဇ်	</th><th>	အဖအမည်	</th><th>	အမိအမည်	</th> </tr>
   <tr><td>	၁	</td><td class="student-id">	၀၀၃၃	</td><td>	မောင်မိုးသက်နိုင်	</td><td>	26-May-2012	</td><td>	ဦးလင်း	</td><td>		    </td></tr>
   <tr><td>	၂	</td><td class="student-id">	၀၀၃၈	</td><td>	မောင်အောင်သူဆန်း	</td><td>	12-Oct-2011	</td><td>	ဦးဝင်းဌေး	</td><td>		    </td></tr>
@@ -620,6 +610,7 @@
   <tr><td>	၁၁	</td><td class="student-id">	၀၀၅၉	</td><td>	မတွယ်တာမိုး	</td><td>	24-Jan-2014	</td><td>	ဦးနိုင်ဝင်း	</td><td>		    </td></tr>
   <tr><td>	၁၂	</td><td class="student-id">	၀၀၆၂	</td><td>	မသိမ့်သိမ့်စိုး	</td><td>	12-Jul-2014	</td><td>	ဦးအောင်မြင့်	</td><td>		    </td></tr> </table>
 
+ </div>
 
 
 
@@ -629,35 +620,94 @@
 
 
 
-        </div>
+
+
+
 
         <!-- Page 3 - Photo Gallery -->
         <div id="page3" class="page">
             <h2 class="table-title">Photo Gallery</h2>
             <div class="photo-gallery">
+                
+                
                 <div class="photo-item">
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="School Building">
-                    <div class="photo-caption">School Building</div>
+                    <img src="img001.jpg" alt="ကျောင်းစနစ်ပုံ"
+                    
+                    <div class="photo-caption">
+                  ကျောင်းစနစ်ပုံ
+               </div>
                 </div>
+                
+                
+                
                 <div class="photo-item">
-                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Classroom">
-                    <div class="photo-caption">Classroom</div>
+                  <img src="img002.jpg" alt="Classroom">
+                    <div class 
+                    ="photo-caption">ကျောင်းဖွံ့ဖြိုးမှု ရန်ပုံငွေ
+                    </div>
                 </div>
-                <div class="photo-item">
-                    <img src="https://images.unsplash.com/photo-1522661067900-ab829854a57f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Students Learning">
-                    <div class="photo-caption">Students Learning</div>
-                </div>
-                <div class="photo-item">
-                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="School Event">
-                    <div class="photo-caption">School Event</div>
-                </div>
-                <div class="photo-item">
-                    <img src="https://images.unsplash.com/photo-1497636577773-f1231844b336?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Playground">
-                    <div class="photo-caption">Playground</div>
-                </div>
+                
+                
+            
+            
+<div class="photo-item">
+<img src="img003.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      ဝန်ထမ်းအင်အားပြဇယား
+     </div> </div>
+     
+     
+   <div class="photo-item">
+<img src="img004.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      ကျောင်းအကျိုးတော်ဆောင်အဖွဲ့
+     </div> </div>     
+     
+     <div class="photo-item">
+<img src="img005.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      မိဘဆရာအသင်း
+     </div> </div>
+     
+    <div class="photo-item">
+<img src="img006.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      
+     </div> </div>
+                
+<div class="photo-item">
+<img src="img007.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      
+     </div> </div> 
+                
+  
+<div class="photo-item">
+<img src="img008.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      
+     </div> </div>  
+     
+<div class="photo-item">
+<img src="img009.jpg" alt="Students Learning">
+  <div class="photo-caption">
+      
+     </div> </div>     
+  
+                
+  <div class="photo-item">
+    <img src="img0010.jpg" alt="Playground">
+     <div class="photo-caption">
+         
+     </div> </div>
+     
+     
             </div>
         </div>
     </div>
+
+
+
 
     <script>
         // Pinch-to-zoom functionality
